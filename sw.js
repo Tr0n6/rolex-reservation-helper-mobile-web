@@ -1,4 +1,4 @@
-const CACHE_NAME = "rrh-mobile-v1";
+const CACHE_NAME = "rrh-mobile-v2";
 const PRECACHE = [
   "/",
   "/index.html",
