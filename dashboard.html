@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reservation Helper Mobile - Dashboard</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Dashboard</h1>
+        <p class="muted">スマホ版設定とPro機能を管理します。</p>
+        <div class="inline-actions">
+          <span id="planBadge" class="badge">FREE</span>
+          <button id="refreshMeBtn">状態を更新</button>
+        </div>
+        <p class="small muted">Install ID: <code id="installId"></code></p>
+        <p id="dashboardStatus" class="small muted"></p>
+      </section>
+
+      <section class="card">
+        <h2>ライセンス</h2>
+        <p>価格: <span id="priceLabel">500円 / 月</span></p>
+        <div class="inline-actions">
+          <button id="buyProBtn" class="primary">Proを購入</button>
+          <button id="refreshKeyBtn">アクセスキー再取得</button>
+        </div>
+        <p class="small muted">この端末のアクセスキー: <code id="myAccessKey">(未発行)</code></p>
+        <label>
+          既存アクセスキーを有効化
+          <input id="activateAccessKey" type="text" placeholder="RRHM-XXXX-XXXX-XXXX" />
+        </label>
+        <button id="activateAccessKeyBtn">アクセスキーを有効化</button>
+      </section>
+
+      <section class="card">
+        <h2>Push通知</h2>
+        <p class="small muted">ホーム画面追加後に有効化してください。</p>
+        <div class="inline-actions">
+          <button id="enablePushBtn" class="primary">通知を有効化</button>
+          <button id="disablePushBtn" class="warn">通知を無効化</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>応募設定（端末ローカル保存）</h2>
+        <div class="row">
+          <label>
+            店舗URL（1行1URL）
+            <textarea id="storesInput"></textarea>
+          </label>
+          <label>
+            希望曜日
+            <select id="preferredWeekday">
+              <option value="ANY">ANY</option>
+              <option value="MON">MON</option>
+              <option value="TUE">TUE</option>
+              <option value="WED">WED</option>
+              <option value="THU">THU</option>
+              <option value="FRI">FRI</option>
+              <option value="SAT">SAT</option>
+              <option value="SUN">SUN</option>
+            </select>
+          </label>
+          <label>
+            希望時間（カンマ区切り）
+            <input id="preferredTimes" type="text" placeholder="11:00,12:00" />
+          </label>
+          <label>
+            モデルキーワード（カンマ区切り）
+            <input id="slotKeywords" type="text" placeholder="デイトナ, GMT" />
+          </label>
+          <label>
+            リマインダー（分, カンマ区切り）
+            <input id="reminderDelays" type="text" placeholder="60,180,360" />
+          </label>
+        </div>
+        <h3>プロフィール</h3>
+        <div class="row two">
+          <label>姓<input id="lastName" type="text" /></label>
+          <label>名<input id="firstName" type="text" /></label>
+          <label>姓カナ<input id="lastKanaName" type="text" /></label>
+          <label>名カナ<input id="firstKanaName" type="text" /></label>
+          <label>生年月日<input id="birthday" type="date" /></label>
+          <label>電話国番号<input id="phoneCountryCode" type="text" value="81" /></label>
+          <label>電話番号<input id="phoneNumber" type="text" /></label>
+          <label>Eメール<input id="profileEmail" type="email" /></label>
+        </div>
+        <div class="inline-actions">
+          <button id="saveLocalConfigBtn" class="primary">ローカル設定を保存</button>
+          <button id="runNowBtn">今すぐ開始</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>スケジュール（Pro）</h2>
+        <div class="row two">
+          <label>
+            有効化
+            <select id="scheduleEnabled">
+              <option value="false">OFF</option>
+              <option value="true">ON</option>
+            </select>
+          </label>
+          <label>
+            曜日
+            <select id="scheduleDay">
+              <option value="MON">MON</option>
+              <option value="TUE">TUE</option>
+              <option value="WED">WED</option>
+              <option value="THU">THU</option>
+              <option value="FRI">FRI</option>
+              <option value="SAT">SAT</option>
+              <option value="SUN">SUN</option>
+            </select>
+          </label>
+          <label>
+            時刻
+            <input id="scheduleTime" type="time" value="09:00" />
+          </label>
+          <label>
+            タイムゾーン
+            <input id="scheduleTimezone" type="text" value="Asia/Tokyo" />
+          </label>
+        </div>
+        <button id="saveScheduleBtn" class="primary">スケジュール保存</button>
+      </section>
+
+      <section class="card">
+        <h2>予約ページ実行ヘルパー</h2>
+        <p class="small">Android Firefoxは`userscript/rrh-mobile-runner.user.js`を導入すると、予約ページで自動検知実行できます。</p>
+        <div class="inline-actions">
+          <a href="/userscript/rrh-mobile-runner.user.js" target="_blank" rel="noopener noreferrer"><button>Userscriptを開く</button></a>
+          <a href="/run.html"><button>Runページへ</button></a>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app-config.js"></script>
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>

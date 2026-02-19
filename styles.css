@@ -1,0 +1,142 @@
+:root {
+  --bg: #081a12;
+  --panel: #10271c;
+  --panel-2: #163426;
+  --text: #eef4f0;
+  --muted: #b0c0b7;
+  --line: #2f5a46;
+  --accent: #d9bc7a;
+  --danger: #ff8d8d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top right, #173e2d 0%, var(--bg) 45%, #040d09 100%);
+  min-height: 100dvh;
+}
+
+main {
+  width: min(920px, 100% - 24px);
+  margin: 16px auto 48px;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+h1, h2, h3 {
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+h2 {
+  font-size: 17px;
+}
+
+p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+input, textarea, select, button {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  padding: 10px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 88px;
+}
+
+button {
+  background: var(--panel-2);
+  cursor: pointer;
+}
+
+button.primary {
+  background: linear-gradient(180deg, #e4cb95, #c5a867);
+  color: #1a1f1b;
+  font-weight: 700;
+}
+
+button.warn {
+  border-color: #7b4343;
+  background: #3a2222;
+}
+
+.row {
+  display: grid;
+  gap: 10px;
+}
+
+.row.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge.pro {
+  border-color: #d1b072;
+  color: #ffe1a8;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.success {
+  color: #8cf4b5;
+}
+
+.inline-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.inline-actions button {
+  width: auto;
+}
+
+.small {
+  font-size: 12px;
+}
+
+code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 5px;
+  border-radius: 6px;
+}
+
+@media (max-width: 720px) {
+  .row.two {
+    grid-template-columns: 1fr;
+  }
+}

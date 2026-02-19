@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reservation Helper Mobile</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1 id="appName">Reservation Helper Mobile</h1>
+        <p class="muted">端末ID + アクセスキー方式（1台制限）</p>
+      </section>
+
+      <section class="card">
+        <h2>この端末のID</h2>
+        <p class="small muted">サポート時に必要です。控えておいてください。</p>
+        <textarea id="installId" readonly></textarea>
+        <div class="inline-actions">
+          <button id="copyInstallId">IDをコピー</button>
+          <button id="resetInstallId" class="warn">新しいIDを発行</button>
+        </div>
+        <p id="status" class="small muted"></p>
+      </section>
+
+      <section class="card">
+        <h2>開始</h2>
+        <button id="goDashboard" class="primary">Dashboardへ進む</button>
+      </section>
+    </main>
+
+    <script src="/app-config.js"></script>
+    <script type="module" src="/js/index.js"></script>
+  </body>
+</html>

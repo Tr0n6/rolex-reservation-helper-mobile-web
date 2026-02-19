@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reservation Helper Mobile - Run</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Run Launcher</h1>
+        <p class="muted">通知タップ後の開始画面です。</p>
+        <p id="runStatus" class="small"></p>
+      </section>
+
+      <section class="card">
+        <h2>開始</h2>
+        <p class="small">まずこの画面から開始を登録し、予約ページを開きます。</p>
+        <div class="inline-actions">
+          <button id="startRunBtn" class="primary">開始登録して予約ページを開く</button>
+          <button id="refreshRunStateBtn">状態を更新</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>予約ページでの実行手順</h2>
+        <p>1. 開いた予約ページでUserscriptを実行（Android Firefox）</p>
+        <p>2. または下のブックマークレットを実行（iPhone/Android共通）</p>
+        <p class="small">ブックマークレットURL:</p>
+        <textarea id="bookmarkletOutput" readonly></textarea>
+      </section>
+
+      <section class="card">
+        <a href="/dashboard.html"><button>Dashboardへ戻る</button></a>
+      </section>
+    </main>
+
+    <script src="/app-config.js"></script>
+    <script type="module" src="/js/run.js"></script>
+  </body>
+</html>
