@@ -15,7 +15,12 @@ function setStatus(text, type = "muted") {
 
 function encodeConfigForHash(config) {
   const json = JSON.stringify(config || {});
-  return btoa(json).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const bytes = new TextEncoder().encode(json);
+  let binary = "";
+  for (const b of bytes) {
+    binary += String.fromCharCode(b);
+  }
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
 function buildBookmarklet() {

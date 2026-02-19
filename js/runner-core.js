@@ -41,7 +41,9 @@
     try {
       const base64 = raw.replace(/-/g, "+").replace(/_/g, "/");
       const decoded = atob(base64);
-      return JSON.parse(decoded);
+      const bytes = Uint8Array.from(decoded, (c) => c.charCodeAt(0));
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
     } catch {
       return null;
     }
